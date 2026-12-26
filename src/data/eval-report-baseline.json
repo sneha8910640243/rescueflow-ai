@@ -1,0 +1,45 @@
+{
+  "id": "eval_7005660abe83445c",
+  "name": "Pilot Pack v1.1 — 300 Gold Conversations",
+  "mode": "deterministic_offline",
+  "total_cases": 300,
+  "summary": {
+    "passed": 300,
+    "failed": 0,
+    "overallAccuracyPct": 100,
+    "writeBackCorrectnessPct": 100,
+    "safetyCompliancePct": 100,
+    "avgLatencyMs": 29,
+    "estimatedLlmCostInr": 0,
+    "rescuedCount": 183,
+    "costPerRescuedInr": 1.31
+  },
+  "breakdown": {
+    "byLanguage": {
+      "en": { "total": 94, "passed": 94, "accuracyPct": 100 },
+      "hinglish": { "total": 88, "passed": 88, "accuracyPct": 100 },
+      "hi": { "total": 69, "passed": 69, "accuracyPct": 100 },
+      "ta": { "total": 49, "passed": 49, "accuracyPct": 100 }
+    },
+    "byReason": {
+      "ADDRESS_ISSUE": { "total": 70, "passed": 70, "accuracyPct": 100 },
+      "CUSTOMER_NOT_REACHABLE": { "total": 101, "passed": 101, "accuracyPct": 100 },
+      "CUSTOMER_REFUSED": { "total": 45, "passed": 45, "accuracyPct": 100 },
+      "FUTURE_DELIVERY_REQUESTED": { "total": 47, "passed": 47, "accuracyPct": 100 },
+      "COD_NOT_READY": { "total": 37, "passed": 37, "accuracyPct": 100 }
+    },
+    "byAction": {
+      "address_update": { "total": 55, "passed": 55, "accuracyPct": 100 },
+      "reattempt": { "total": 97, "passed": 97, "accuracyPct": 100 },
+      "no_reply": { "total": 21, "passed": 21, "accuracyPct": 100 },
+      "rto": { "total": 26, "passed": 26, "accuracyPct": 100 },
+      "opt_out": { "total": 15, "passed": 15, "accuracyPct": 100 },
+      "close_politely": { "total": 20, "passed": 20, "accuracyPct": 100 },
+      "prepaid": { "total": 31, "passed": 31, "accuracyPct": 100 },
+      "redirect": { "total": 18, "passed": 18, "accuracyPct": 100 },
+      "no_promise": { "total": 17, "passed": 17, "accuracyPct": 100 }
+    }
+  },
+  "failures": [],
+  "created_at": "2026-12-26T15:23:41.815Z"
+}
