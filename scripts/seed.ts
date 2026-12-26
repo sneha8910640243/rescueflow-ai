@@ -8,7 +8,28 @@ import { upsertNdrCaseFromEvent } from "../src/lib/tms/sync";
 import { TmsClient } from "../src/lib/tms/client";
 import { syncNdrEventsFromTms } from "../src/lib/tms/sync";
 
+function loadEnvLocal() {
+  const envPath = path.resolve(process.cwd(), ".env.local");
+  if (!fs.existsSync(envPath)) return;
+  for (const raw of fs.readFileSync(envPath, "utf8").split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) continue;
+    const eq = line.indexOf("=");
+    if (eq === -1) continue;
+    const key = line.slice(0, eq).trim();
+    let val = line.slice(eq + 1).trim();
+    if (
+      (val.startsWith('"') && val.endsWith('"')) ||
+      (val.startsWith("'") && val.endsWith("'"))
+    ) {
+      val = val.slice(1, -1);
+    }
+    if (!process.env[key]) process.env[key] = val;
+  }
+}
+
 async function main() {
+  loadEnvLocal();
   const db = await getDb();
   await seedBrandConfigs(db);
   const { tenantId, apiKeyConfigured } = await ensureDefaultTenantAndDemoUser(db);

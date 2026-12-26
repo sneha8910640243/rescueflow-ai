@@ -16,7 +16,7 @@ CREATE EXTENSION IF NOT EXISTS pg_net;
 DO $$
 BEGIN
   IF NOT EXISTS (SELECT 1 FROM vault.secrets WHERE name = 'rescueflow_app_url') THEN
-    PERFORM vault.create_secret('https://YOUR-PROJECT.vercel.app', 'rescueflow_app_url', 'RescueFlow Vercel base URL');
+    PERFORM vault.create_secret('https://rescueflow-ai-opal.vercel.app', 'rescueflow_app_url', 'RescueFlow Vercel base URL');
   END IF;
   IF NOT EXISTS (SELECT 1 FROM vault.secrets WHERE name = 'rescueflow_cron_secret') THEN
     PERFORM vault.create_secret('REPLACE_WITH_YOUR_CRON_SECRET', 'rescueflow_cron_secret', 'Bearer token for /api/cron/* endpoints');
@@ -66,7 +66,7 @@ SELECT cron.schedule(
       'Authorization', 'Bearer ' || (SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'rescueflow_cron_secret')
     ),
     body := '{}'::jsonb,
-    timeout_milliseconds := 15000
+    timeout_milliseconds := 25000
   );
   $$
 );

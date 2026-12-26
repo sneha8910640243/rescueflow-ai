@@ -47,7 +47,7 @@ export async function extractWithGemini(params: {
     return null;
   }
 
-  const model = process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
   const timeoutMs = Number(process.env.GEMINI_TIMEOUT_MS || 6500);
   const started = Date.now();
 
@@ -57,6 +57,7 @@ export async function extractWithGemini(params: {
     "Input may contain PII placeholders like [NAME_1], [PHONE_1], [ADDRESS_1], [PIN_1]. Preserve those exact placeholders verbatim in extracted fields.",
     "Detect language: 'en' (English), 'hi' (Hindi Devanagari script), 'hinglish' (Hindi in Roman script), or 'ta' (Tamil native script).",
     "Valid intents: REATTEMPT, ADDRESS_UPDATE, PREPAID, RTO, CONFIRM_YES, CONFIRM_NO, OPT_OUT, ABUSIVE, OFF_TOPIC, DISCOUNT_OR_REFUND_REQUEST, PROVIDE_DETAILS, UNCLEAR.",
+    'Return ONLY a JSON object with these exact keys: {"language":"en|hi|hinglish|ta","intent":"...","confidence":0.0,"date_iso":null,"day_offset":null,"requested_weekday":null,"slot":"morning|afternoon|evening|null","address_line1":null,"landmark":null,"city":null,"pincode":null,"rto_reason":null,"prompt_injection_detected":false}.',
     "If the customer says yes/confirm/haan/sahi hai/हाँ/ஆம் to confirm a pending action, choose CONFIRM_YES.",
     "If the customer says they never ordered or want to return/cancel/RTO, choose RTO.",
     "If the customer asks for online/UPI/prepaid link, choose PREPAID.",
